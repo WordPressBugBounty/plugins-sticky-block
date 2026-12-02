@@ -4,8 +4,8 @@ Donate link: https://donate.senff.com
 Tags: sticky block, sticky, gutenberg
 Plugin URI: https://wordpress.org/plugins/sticky-block/
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.11.1
+Tested up to: 7.1.5
+Stable tag: 1.12
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -81,6 +81,9 @@ Sticky Block was created using the [Create Guten Block Toolkit](https://ahmadawa
 
 == Changelog ==
 
+= 1.12 =
+* Security fix
+
 = 1.11.1 =
 * Adjusted some code to better adhere to plugin standards.
 
@@ -96,6 +99,9 @@ Sticky Block was created using the [Create Guten Block Toolkit](https://ahmadawa
 
 
 == Upgrade notice ==
+
+= 1.12 =
+* Security fix
 
 = 1.11.1 =
 * Code updates

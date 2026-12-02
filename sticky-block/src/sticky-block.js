@@ -1,10 +1,10 @@
 /**
-* @preserve Sticky Block 1.11 | @senff | GPL2 Licensed
+* @preserve Sticky Block 1.12 | @senff | GPL2 Licensed
 */
 
 (function ($) {
 
-    // === Initialization ===
+    // Initialization
 
         $('.wp-block-senff-sticky-block').each(function(sb) {
             var topSpace = $(this).attr('data-topspace');
@@ -16,19 +16,36 @@
 
             $(this).addClass('senff-sticky-block-'+sb).addClass('sticky-block-original-'+sb).addClass('block-is-not-sticky');
 
-            // === Raise flag is the number of pushup elements is NOT 1 ===
-            if ((pushUp) && ($(pushUp).length < 1)) {
+            // Security: the Push-up element may only be a CSS selector
+            // Never pass this value to $() directly; jQuery would treat a string starting with "<" as HTML.
+            var pushUpTarget = $();
+            if (pushUp) {
+                if (!/^[A-Za-z0-9\s#.\-_>+~:\[\]="'()*,^$|]+$/.test(pushUp)) {
+                    console.warn('STICKY BLOCK DEBUGGER: the Push-up element contains characters that are not allowed in a CSS selector, so it will be ignored.');
+                    pushUp = '';
+                } else {
+                    try {
+                        pushUpTarget = $(document).find(pushUp);
+                    } catch (err) {
+                        console.warn('STICKY BLOCK DEBUGGER: the Push-up element "'+pushUp+'" is not a valid CSS selector, so it will be ignored.');
+                        pushUp = '';
+                    }
+                }
+            }
+
+            // Raise flag is the number of pushup elements is NOT 1
+            if ((pushUp) && (pushUpTarget.length < 1)) {
                 // There are no elements on the page with the called selector for the Push-up Element.
                 console.warn('STICKY BLOCK DEBUGGER: you selected a Push-up element "'+pushUp+'" but there is no element on the page with that class/ID.')
                 pushUp = '';
-            } else if ((pushUp) && ($(pushUp).length > 1)) {
+            } else if ((pushUp) && (pushUpTarget.length > 1)) {
               // You can't use more than one element to push up the sticky element.
               // Make sure that you use a selector that applies to only ONE SINGLE element on the page.
-                console.warn('STICKY BLOCK DEBUGGER: there are '+$(pushUp).length+' elements on the page with the selector/class/ID you selected for the push-up element ("'+pushUp+'"). You can select only ONE element to push the sticky element up.');
+                console.warn('STICKY BLOCK DEBUGGER: there are '+pushUpTarget.length+' elements on the page with the selector/class/ID you selected for the push-up element ("'+pushUp+'"). You can select only ONE element to push the sticky element up.');
                 pushUp = '';
             }
 
-            // === Create a placeholder with the same CSS styles ===
+            // Create a placeholder with the same CSS styles 
             var orgAssignedStyles = cssStyles($(this)); // All original element styles, assigned by CSS.
             var orgInlineStyles = $('.sticky-block-original-'+sb).attr('style'); // All original element styles, inline.
             if (orgInlineStyles == null) {
@@ -82,7 +99,7 @@
         orgElementTop = orgElementPos.top;  // Position of the element related to the top of the PAGE
 
         if(pushUp) {
-          var pushElementPos = $(pushUp).offset();
+          var pushElementPos = $(document).find(pushUp).offset();
           pushElementTop = pushElementPos.top;    // Position of the pushup element related to the top of the PAGE
         }         
 

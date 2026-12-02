@@ -60,6 +60,9 @@ registerBlockType( 'senff/sticky-block', {
 		var pushUp = props.attributes.pushUp
 		var zee = props.attributes.zee
 
+		// Only CSS selector characters are allowed for the Push-up element (no "<").
+		var pushUpValid = ! pushUp || /^[A-Za-z0-9\s#.\-_>+~:\[\]="'()*,^$|]+$/.test( pushUp );
+
         // Keep this for later
         // function onChangeCheckbox ( content ) {
         //     props.setAttributes( { check_bigbox: ! props.attributes.check_bigbox } ) 
@@ -106,7 +109,7 @@ registerBlockType( 'senff/sticky-block', {
 			        	onChange={value =>
 			          		props.setAttributes({ pushUp: value })
 			        	}
-			        	help="e.g. '#footer', '.widget-bottom', etc."			        	
+			        	help={ pushUpValid ? "e.g. '#footer', '.widget-bottom', etc." : __( "Only CSS selector characters are allowed here (letters, numbers, spaces and # . _ - > + ~ : [ ] = \" ' ( ) * , ^ $ |). Please remove any other characters, such as \"<\"." ) }
 			      	/>
 			      	<RangeControl
 			      		label={__("Z-index:")}
